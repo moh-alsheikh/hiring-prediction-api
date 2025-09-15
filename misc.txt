@@ -1,0 +1,28 @@
+
+
+curl -X POST "http://127.0.0.1:8000/api/v1/predict" \
+-H "Content-Type: application/json" \
+-d '{
+  "years_experience": 5,
+  "employed": "Y",
+  "previous_employers": 2,
+  "level_of_education": "MS",
+  "top_tier_school": "N",
+  "interned": "Y"
+}'
+
+
+
+
+API Response:
+
+{"success":true,"prediction":{"prediction":"HIRED","confidence":0.9816666666666666,"hiring_probability":0.9816666666666666,"model_type":"Random Forest","feature_values":{"Years Experience":"Years Experience","Employed?":"Employed?","Previous employers":"Previous employers","Level of Education":"Level of Education","Top-tier school":"Top-tier school","Interned":"Interned"}}}
+
+
+Actual model output:
+
+Candidate 1 Profile: {'Years Experience': 5, 'Previous employers': 2, 'Level of Education': 1, 'Top-tier school': 0, 'Interned': 1}
+Prediction: HIRED
+Confidence: 0.986
+Hiring Probability: 0.986
+
